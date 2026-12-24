@@ -1,0 +1,217 @@
+/* portada.css: el papel, el listón, el moño, el cartoncito del candado y la apertura.
+   --p (una puntada), --cy (cruce), --renglon, --viaje y --fino los calcula portada.js. */
+
+.portada {
+  --p: calc(min(100vw, 600px) / 78);
+  --cy: 40vh;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10;
+  max-width: 600px; margin: 0 auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0; visibility: hidden;                 /* hasta que mostrar() la funde */
+}
+.portada.visible { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+.escena {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  transition: transform .22s ease;
+}
+.sonda {
+  position: absolute; top: 0; left: 0; width: 0; height: 100svh;
+  visibility: hidden; pointer-events: none;
+}
+
+/* ── El papel: dos mitades que se prolongan por debajo de la pantalla ── */
+.papel {
+  position: absolute; top: 0; bottom: -40%; width: 50%;
+  background-color: var(--envoltura);
+  background-image: var(--tejido);
+  background-size: calc(var(--p) * var(--tejido-ancho)) calc(var(--p) * var(--tejido-alto));
+}
+/* Cada mitad ancla el tejido en la costura: así el dibujo queda simétrico bajo el listón. */
+.papel-izq { left: 0; width: calc(50% + 1px); background-position: right 1px top var(--cy); }
+.papel-der { right: 0; background-position: left 0 top var(--cy); }
+.papel::after {                                   /* el canto del papel, visible solo al partirse */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
+  background: rgba(37, 48, 42, .16);
+  box-shadow: 0 0 14px 1px rgba(37, 48, 42, .3);
+  opacity: 0;
+}
+.papel-izq::after { right: 1px; clip-path: inset(0 -30px 0 0); }
+.papel-der::after { left: 0; clip-path: inset(0 0 0 -30px); }
+
+/* ── El listón, con sus dos orillas tejidas ── */
+.liston { position: absolute; z-index: 2; background: var(--acento); }
+.liston::after { content: ""; position: absolute; border: 0 solid rgba(255, 255, 255, .2); }
+.liston-h {
+  left: 0; right: 0; top: calc(var(--cy) - var(--p) * 4); height: calc(var(--p) * 8);
+  box-shadow: 0 1px 2px rgba(37, 48, 42, .3);
+}
+.liston-h::after { top: calc(var(--p) * .8); bottom: calc(var(--p) * .8); left: 0; right: 0; border-width: 1px 0; }
+.liston-v {
+  top: 0; bottom: -40%; left: calc(50% - var(--p) * 4); width: calc(var(--p) * 8);
+  box-shadow: 1px 0 2px rgba(37, 48, 42, .3);
+}
+.liston-v::after { top: 0; bottom: 0; left: calc(var(--p) * .8); right: calc(var(--p) * .8); border-width: 0 1px; }
+
+/* ── El moño: el botón cubre la portada, pero con candado solo responde el dibujo ── */
+#abrir {
+  -webkit-appearance: none; appearance: none;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 3;
+  width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+  background: none; color: var(--tinta); cursor: pointer;
+  pointer-events: none;
+}
+.sin-candado #abrir { pointer-events: auto; }
+#abrir .zona {
+  position: absolute; pointer-events: auto;
+  left: calc(50% - var(--p) * 17); top: calc(var(--cy) - var(--p) * 12);
+  width: calc(var(--p) * 34); height: calc(var(--p) * 30);
+}
+#abrir:focus-visible { outline: none; }
+#abrir:focus-visible .zona { outline: 2px solid var(--tinta); border-radius: 12px; }
+
+.mono, .tiron { display: block; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.pieza {                                          /* todas comparten lienzo; giran sobre el nudo */
+  display: block; position: absolute;
+  left: calc(50% - var(--p) * 22); top: calc(var(--cy) - var(--p) * 14);
+  width: calc(var(--p) * 60); height: calc(var(--p) * 64);
+  transform-origin: calc(var(--p) * 22) calc(var(--p) * 14);
+  transition: transform .26s cubic-bezier(.34, 1.45, .5, 1), opacity .26s ease;
+}
+.pieza svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pieza path, .pieza circle, .pieza text { pointer-events: auto; }
+.pieza .tela { fill: var(--acento); }
+.pieza .pliegue { fill: var(--acento-sombra); }
+.pieza .sombra { fill: #3A0B1A; opacity: .28; }
+.pieza .carton { fill: var(--dibujo); }
+.pieza .ojal { fill: none; stroke: #DDD2BA; stroke-width: 3.4; }
+.pieza text { font-family: var(--mano); font-size: 34px; fill: var(--tinta); }
+.pieza .hilito { fill: none; stroke: var(--dibujo); stroke-width: 2.2; stroke-linecap: round; }
+.pieza .hilito + .hilito { stroke: var(--acento); stroke-dasharray: 3.2 3.4; stroke-linecap: butt; }
+
+/* Tenso: los lazos se estiran, el nudo se aprieta y las colas se juntan. Dura lo que dure la espera. */
+.tenso .lazo { transform: scale(1.08, .86); }
+.tenso .nudo { transform: scale(.86, 1.1); }
+.tenso .cola-a { transform: rotate(-7deg) translateY(2px); }
+.tenso .cola-b { transform: rotate(7deg) translateY(2px); }
+.tenso .colgante { transform: translateY(3px) rotate(-2deg); }
+.tenso .tiron { animation: tira .62s ease-in-out .26s infinite alternate; }
+@keyframes tira { to { transform: translateY(3px); } }
+
+.resiste .tiron { animation: resiste .42s ease-in-out; }
+@keyframes resiste {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  38% { transform: translateX(7px); }
+  58% { transform: translateX(-5px); }
+  78% { transform: translateX(3px); }
+}
+
+/* ── El cartoncito: metido bajo el listón, a la izquierda del vertical ── */
+.cartoncito {
+  position: absolute; z-index: 1;
+  left: calc(var(--p) * 3.2); width: calc(50% - var(--p) * 8.6);
+  bottom: calc(100% - var(--cy));                 /* su pie queda escondido bajo el listón */
+  padding: calc(var(--p) * 2.2) calc(var(--p) * 1.2) calc(var(--p) * 13.8);
+  background: var(--dibujo);
+  border-radius: 3px;
+  box-shadow: 1px 2.5px 0 rgba(58, 11, 26, .22);
+  transform: rotate(-2deg); transform-origin: 50% 100%;
+  text-align: center;
+}
+.cartoncito .pista {
+  font: 400 calc(var(--p) * 5.4)/1 var(--mano);
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+#palabra {
+  -webkit-appearance: none; appearance: none;
+  -webkit-user-select: text; user-select: text;
+  -webkit-touch-callout: default;                 /* que se pueda pegar */
+  display: block; width: 100%; min-width: 0;
+  height: max(44px, calc(var(--p) * 8));
+  margin: 0; padding: 0;
+  border: 0; border-bottom: 2px dotted var(--secundario); border-radius: 0;
+  background: transparent;
+  font: 400 max(24px, calc(var(--p) * 6.2))/1.1 var(--mano);
+  color: var(--tinta); caret-color: var(--acento);
+  text-align: center;
+}
+#palabra:focus { outline: none; border-bottom: 2px solid var(--acento); }
+#mensaje {
+  margin-top: calc(var(--p) * 1.2);
+  font: italic 400 max(14px, calc(var(--p) * 3))/1.2 var(--letra);
+  color: var(--acento-sombra);
+  text-wrap: balance;
+}
+/* Sin candado no hay cartoncito; solo asoma si hay un aviso que leer. */
+.sin-candado .cartoncito { display: none; }
+.sin-candado.con-aviso .cartoncito { display: block; }
+.sin-candado .pista, .sin-candado #palabra, .bloqueada .pista, .bloqueada #palabra { display: none; }
+.bloqueada #mensaje { margin: 0; font: 400 calc(var(--p) * 6.2)/1 var(--mano); color: var(--tinta); }
+
+/* ── La instrucción, a mano, sobre la franja lisa bajo la etiqueta ── */
+.instruccion {
+  position: absolute; z-index: 4;
+  left: calc(50% + var(--p) * 4); right: 0; top: var(--renglon, 85%);
+  padding: 0 calc(var(--p) * 1.2);
+  transform: translateY(-54%) rotate(-2deg);
+  font: 400 calc(var(--p) * 8)/.96 var(--mano);
+  color: var(--tinta); text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.portada:not(.sin-candado) .instruccion { font-size: calc(var(--p) * 6.8); }
+.bloqueada .instruccion { visibility: hidden; }
+
+.sin-letra .instruccion, .sin-letra .pista, .sin-letra .pieza text { visibility: hidden; }
+
+/* Capas propias solo mientras algo se mueve. */
+.listo .papel, .listo .liston, .listo .mono, .listo .tiron { will-change: transform; }
+.listo .pieza, .listo .cartoncito, .listo .instruccion { will-change: transform, opacity; }
+
+/* ── La apertura: el único momento con movimiento (1.8 s) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .abriendo .instruccion { opacity: 0; transition: opacity .25s ease; }
+  .abriendo .cartoncito {
+    opacity: 0; transform: translateY(12px) rotate(-2deg);
+    transition: opacity .25s ease, transform .36s cubic-bezier(.5, 0, .9, .5);
+  }
+  .abriendo .colgante {
+    opacity: 0; transform: translate(4px, 14px) rotate(5deg);
+    transition: opacity .3s ease, transform .36s cubic-bezier(.5, 0, .9, .5);
+  }
+  .abriendo .lazo { transform: scale(0); transition: transform .46s cubic-bezier(.6, .05, .8, .45) .04s; }
+  .abriendo .mono, .abriendo .liston-h {
+    transform: translateX(calc(var(--ancho, 100vw) * 1.04));
+    transition: transform .66s cubic-bezier(.65, 0, .35, 1) .3s;
+  }
+  .abriendo .liston-v {                           /* no se va: se adelgaza y se recorre al margen */
+    transform: translateX(calc(var(--viaje) * -1)) scaleX(var(--fino));
+    transition: transform .7s cubic-bezier(.65, 0, .3, 1) .5s;
+  }
+  .abriendo .liston-v::after { opacity: 0; transition: opacity .3s ease .6s; }
+  .abriendo .papel { transition: transform .85s cubic-bezier(.7, 0, .25, 1) .95s; }
+  /* 112 %: el canto y su sombra salen del todo; si no, la sombra se apaga de golpe al terminar. */
+  .abriendo .papel-izq { transform: translateX(-112%); }
+  .abriendo .papel-der { transform: translateX(112%); }
+  .abriendo .papel::after { opacity: 1; transition: opacity .2s linear .9s; }
+}
+
+.portada.disuelve { opacity: 0; transition: opacity .4s ease; }   /* sin movimiento */
+.portada.vuelve { animation: vuelve .32s ease-out; }
+@keyframes vuelve { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .portada *, .portada *::after { transition: none !important; animation: none !important; }
+  .portada.vuelve { animation: none; }
+}
+
+/* En pantallas anchas la envoltura sigue a los lados mientras está cerrado. */
+@media (min-width: 601px) {
+  .cerrado .portada { box-shadow: 0 0 0 100vmax var(--envoltura); }
+}

@@ -1,0 +1,114 @@
+/* base.css: tipografías, variables del diseño, estados y reglas globales.
+   Los valores de :root son los del tema "posada"; temas.js los sobreescribe. */
+
+@font-face {
+  font-family: "Sorts Mill Goudy";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fuentes/sorts-mill-goudy-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sorts Mill Goudy";
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fuentes/sorts-mill-goudy-400i.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Square Peg";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fuentes/square-peg-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --envoltura: #8FA58A;
+  --dibujo: #F4EFE3;
+  --acento: #BF2F58;
+  --acento-sombra: #98213F;
+  --papel: #F7F5EE;
+  --tinta: #25302A;
+  --secundario: #5E7862;
+  --secundario-letra: #58715C;      /* secundario con un poco de tinta: 4.9:1 en letra chica */
+  --letra: "Sorts Mill Goudy", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mano: "Square Peg", "Bradley Hand", "Segoe Print", cursive;
+  --giro: 1deg;
+  --borde: 8px;
+  --tejido: none;
+  --tejido-ancho: 32;               /* en puntadas */
+  --tejido-alto: 58;
+  --cinta: none;
+  --col: min(100vw, 430px);         /* la columna del interior */
+  color-scheme: only light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--papel);
+  color: var(--tinta);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  font-family: var(--letra);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+button, input { font: inherit; color: inherit; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-weight: 400; }
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ── Estados: <html> lleva exactamente una de: cerrado, abriendo, abierto ── */
+html.cerrado, html.abriendo,
+html.cerrado body, html.abriendo body {
+  background: var(--envoltura);
+  overflow: hidden;
+}
+
+/* El interior se construye y se pinta debajo de la portada antes de abrir: no se oculta.
+   Vacío no existe, y así el primer pintado es del color de la envoltura. */
+#dentro { position: relative; z-index: 0; min-height: 100vh; background: var(--papel); }
+#dentro:empty { display: none; }
+html.abierto #portada { display: none; }
+
+/* ── Aviso de ensayo ── */
+.cinta-ensayo {
+  position: fixed; z-index: 90;
+  top: calc(env(safe-area-inset-top, 0px) + 20px); right: -36px;
+  width: 140px; padding: 3px 0; text-align: center;
+  background: var(--tinta); color: var(--dibujo);
+  font: 400 15px/1.2 var(--letra);
+  transform: rotate(45deg); pointer-events: none;
+}
+
+/* ── Celular acostado ── */
+@media (orientation: landscape) and (max-height: 499px) and (min-width: 500px) {
+  body::after {
+    content: "Gira tu celular";
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--envoltura); color: var(--tinta);
+    font: 400 40px/1 var(--mano);
+  }
+}

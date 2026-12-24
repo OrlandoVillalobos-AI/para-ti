@@ -1,0 +1,81 @@
+{
+  "formato": 1,
+  "normalizacion": 1,
+  "candado": true,
+  "ensayo": false,
+  "recordar": true,
+  "sello": "c65c988e27f81112",
+  "kdf": {
+    "nombre": "PBKDF2",
+    "hash": "SHA-256",
+    "iteraciones": 600000,
+    "sal": "f778734cc3c6c158f185af583170e4ed"
+  },
+  "archivos": {
+    "contenido": {
+      "ruta": "datos/c65c988e27f81112/contenido.bin",
+      "bytes": 7199
+    },
+    "foto:02.jpg": {
+      "ruta": "datos/c65c988e27f81112/f02.bin",
+      "bytes": 159038
+    },
+    "foto:01.jpg": {
+      "ruta": "datos/c65c988e27f81112/f01.bin",
+      "bytes": 141048
+    },
+    "foto:04.jpg": {
+      "ruta": "datos/c65c988e27f81112/f04.bin",
+      "bytes": 70171
+    },
+    "foto:05.jpg": {
+      "ruta": "datos/c65c988e27f81112/f05.bin",
+      "bytes": 122236
+    },
+    "foto:06.jpg": {
+      "ruta": "datos/c65c988e27f81112/f06.bin",
+      "bytes": 108757
+    },
+    "foto:07.jpg": {
+      "ruta": "datos/c65c988e27f81112/f07.bin",
+      "bytes": 140205
+    },
+    "foto:08.jpg": {
+      "ruta": "datos/c65c988e27f81112/f08.bin",
+      "bytes": 89825
+    },
+    "foto:09.jpg": {
+      "ruta": "datos/c65c988e27f81112/f09.bin",
+      "bytes": 233283
+    },
+    "foto:10.jpg": {
+      "ruta": "datos/c65c988e27f81112/f10.bin",
+      "bytes": 67445
+    },
+    "foto:11.jpg": {
+      "ruta": "datos/c65c988e27f81112/f11.bin",
+      "bytes": 129038
+    },
+    "foto:12.jpg": {
+      "ruta": "datos/c65c988e27f81112/f12.bin",
+      "bytes": 71465
+    },
+    "foto:13.jpg": {
+      "ruta": "datos/c65c988e27f81112/f13.bin",
+      "bytes": 202433
+    },
+    "foto:14.jpg": {
+      "ruta": "datos/c65c988e27f81112/f14.bin",
+      "bytes": 106033
+    },
+    "foto:15.jpg": {
+      "ruta": "datos/c65c988e27f81112/f15.bin",
+      "bytes": 124689
+    }
+  },
+  "etiqueta": {
+    "para": "tonotilla",
+    "de": "Orlando"
+  },
+  "pista": "El nombre de nuestra hija."
+}

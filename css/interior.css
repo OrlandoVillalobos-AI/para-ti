@@ -1,0 +1,190 @@
+/* interior.css: saludo, recuerdos, tiras, carta y cierre.
+   Todo cuelga de .interior, la columna centrada que construye interior.js. */
+
+.interior {
+  --hilo: 22px;                               /* borde izquierdo del hilo */
+  --sangria: 52px;                            /* donde empieza el texto */
+  --margen: 22px;
+  position: relative;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding-bottom: 52px;
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* ── El hilo y su moñito ── */
+
+.interior .recorrido {
+  position: relative;
+  padding: 96px var(--margen) 124px var(--sangria);
+  padding-top: calc(96px + env(safe-area-inset-top, 0px));
+}
+.interior .hilo {
+  position: absolute; z-index: 1;
+  left: var(--hilo); top: 0; bottom: 20px; width: 3px;
+  background: var(--acento);
+}
+.interior .monito {                           /* el nudo cae justo donde termina el hilo */
+  position: absolute; z-index: 1;
+  left: calc(var(--hilo) + 1.5px - 20px); bottom: 0;
+  width: 40px; height: 34px; overflow: visible;
+  fill: none; stroke: var(--acento); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+}
+.interior .monito circle { fill: var(--acento-sombra); stroke: none; }
+
+/* ── Saludo ── */
+
+.interior h1, .interior h2 { text-wrap: balance; overflow-wrap: break-word; }
+
+.interior .saludo h1 { font-size: 44px; font-style: italic; line-height: 1.08; letter-spacing: -.005em; }
+.interior .saludo h1:focus { outline: none; }
+.interior .saludo p { margin-top: 18px; max-width: 15em; text-wrap: balance; }
+
+/* ── Recuerdos ── */
+
+.interior .recuerdo { position: relative; margin-top: 96px; }
+.interior .saludo + .recuerdo { margin-top: 84px; }
+.interior .recuerdo::before {                 /* un nudito en el hilo, a la altura de la fecha */
+  content: "";
+  position: absolute; z-index: 2; top: 7px;
+  left: calc(var(--hilo) + 1.5px - var(--sangria) - 5.5px);
+  width: 11px; height: 9px; border-radius: 50%;
+  background: var(--acento);
+  box-shadow: inset -2px -2px 0 var(--acento-sombra);
+  transform: rotate(-18deg);
+}
+.interior .fecha { font-size: 16px; font-style: italic; line-height: 1.4; color: var(--secundario-letra); }
+/* 30 px; en un celular de 360 baja a 28 para que un título corto no se parta */
+.interior .recuerdo h2 { margin-top: 4px; font-size: clamp(28px, 7.7vw, 30px); line-height: 1.16; }
+
+/* ── Fotos: impresiones en papel ── */
+
+.interior .foto {
+  position: relative;
+  margin-top: 24px;
+  padding: var(--borde);
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(37, 48, 42, .1), 0 10px 18px -12px rgba(37, 48, 42, .38);
+  transform: rotate(calc(var(--giro) * -1));
+}
+.interior .par .foto { transform: rotate(var(--giro)); }
+.interior .foto.alta, .interior .foto.natural.vertical { width: 78%; }
+.interior .foto.chica { width: 56%; }
+
+.interior .hueco {                            /* reservado desde antes: la página no brinca */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--papel) linear-gradient(rgba(37, 48, 42, .07), rgba(37, 48, 42, .07));
+}
+.interior .hueco::after {                     /* un filete: que un cielo blanco no se funda con el borde */
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  box-shadow: inset 0 0 0 1px rgba(37, 48, 42, .12);
+  pointer-events: none;
+}
+.interior .hueco img {
+  position: absolute; top: 0; left: 0;
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: .22;                               /* nace pálida */
+}
+.interior .hueco img:not([src]) { opacity: 0; }
+.interior .revelada .hueco img { opacity: 1; transition: opacity 600ms ease; }
+.interior.sin-revelado .hueco img[src] { opacity: 1; transition: none; }
+
+.interior .fallida .hueco { background: #fff; }
+.interior .reintentar {
+  position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%; height: 100%; margin: 0; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+
+.interior .pie {                              /* escrito a mano en el borde de la impresión */
+  padding: 8px 2px 0;
+  font-family: var(--mano); font-size: 28px; line-height: 1; text-align: center;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+
+.interior .foto::before {                     /* tirita de cinta con el suéter en miniatura */
+  content: "";
+  position: absolute; z-index: 1; left: -19px; top: 3px;
+  width: 58px; height: 18px;
+  background: var(--envoltura) var(--cinta) 3px 0 / 16px 18px;
+  -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 25%, 100% 50%, calc(100% - 2px) 75%, 100% 100%,
+                             0 100%, 2px 75%, 0 50%, 2px 25%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 25%, 100% 50%, calc(100% - 2px) 75%, 100% 100%,
+                     0 100%, 2px 75%, 0 50%, 2px 25%);
+  opacity: .94;
+  transform: rotate(-38deg);
+}
+.interior .par .foto::before { left: auto; right: -19px; transform: rotate(38deg); }
+.interior.sin-cinta .foto::before { content: none; }
+
+.interior .fotos { position: relative; padding-bottom: 44px; }
+.interior .fotos .foto.chica {                /* chica y encimada sobre la anterior */
+  position: absolute; right: -6px; bottom: 0; width: 43%; margin: 0;
+  transform: rotate(calc(var(--giro) * 3));
+}
+.interior .par .fotos .foto.chica { transform: rotate(calc(var(--giro) * -3)); }
+.interior .fotos .foto.chica::before { content: none; }
+
+.interior .nota {                             /* a mano: cada frase empieza en su renglón */
+  margin-top: 20px;
+  font-family: var(--mano); font-size: clamp(30px, 8.21vw, 32px); line-height: 1.06;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.interior .nota span { display: block; }
+
+/* ── Tiras: cambio de año y contador ── */
+
+.interior .corte { margin-top: 84px; }
+.interior .corte .tira {                      /* filas 6 a 17 del tejido; el hilo le pasa encima */
+  height: 60px;
+  margin: 0 calc(var(--margen) * -1) 0 calc(var(--sangria) * -1);
+  background: var(--envoltura) var(--tejido) calc(var(--hilo) + 1.5px) -30px
+              / calc(var(--tejido-ancho) * 5px) calc(var(--tejido-alto) * 5px);
+}
+.interior .corte p { margin-top: 26px; font-size: 30px; font-style: italic; line-height: 1.1; color: var(--secundario); }
+.interior .anio + .recuerdo { margin-top: 56px; }
+
+/* ── Carta ── */
+
+.interior .carta {
+  margin: 52px 16px 0;
+  background: var(--dibujo);
+  box-shadow: 0 0 0 1px rgba(37, 48, 42, .05), 0 1px 2px rgba(37, 48, 42, .08),
+              0 12px 20px -16px rgba(37, 48, 42, .4);
+}
+.interior .pliego { padding: 30px 26px 24px; }
+.interior .pliego + .pliego {                 /* el doblez */
+  padding: 26px 26px 28px;
+  border-top: 1px solid rgba(37, 48, 42, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.interior .pliego:nth-child(2) {              /* el panel de en medio queda un poco en sombra */
+  background: linear-gradient(rgba(37, 48, 42, .022), rgba(37, 48, 42, .022));
+}
+.interior .carta p { line-height: 1.65; white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere; }
+.interior .carta p + p { margin-top: 14px; }
+.interior .carta .firma {
+  margin-top: 20px; padding-right: 6px;
+  font: 400 50px/1 var(--mano); text-align: right;
+  transform: rotate(-3deg); transform-origin: 100% 50%;
+}
+
+/* ── Cierre ── */
+
+#envolver {
+  display: block; min-height: 44px; margin: 34px auto 0; padding: 8px 18px;
+  border: 0; background: none; cursor: pointer;
+  color: var(--secundario-letra);
+  font: italic 400 19px/1.4 var(--letra);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+#envolver:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 4px; }
